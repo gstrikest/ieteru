@@ -1,1230 +1,1326 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>それ、言えてる？｜3秒滑舌タイムアタック</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: M PLUS Rounded 1c (ポップでバラエティ番組風の丸ゴシック) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
-  <!-- Font Awesome (アイコン用) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-    /* カスタムスタイル & アニメーション */
-    body {
-      font-family: 'M PLUS Rounded 1c', sans-serif;
-      background-color: #FFFBEB;
-      background-image: radial-gradient(#FDE68A 2px, transparent 2px);
-      background-size: 24px 24px;
-      color: #1E293B;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>それ、言えてる？｜3秒滑舌タイムアタック</title>
+<style>
+  :root {
+    --bg: #FFF9E6;
+    --card: #FFFFFF;
+    --primary: #FF4D6D;
+    --primary-dark: #D93855;
+    --secondary: #4361EE;
+    --accent: #FFD166;
+    --text: #1E1E24;
+    --muted: #6C757D;
+    --border: #1E1E24;
+    --danger: #EF233C;
+    --success: #06D6A0;
+  }
 
-    /* バラエティ番組風カード・ボタンの立体シャドウ */
-    .tv-card {
-      background: #FFFFFF;
-      border: 4px solid #1E293B;
-      box-shadow: 6px 6px 0px #1E293B;
-      border-radius: 1.5rem;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-    .tv-btn {
-      border: 3px solid #1E293B;
-      box-shadow: 4px 4px 0px #1E293B;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      cursor: pointer;
-    }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(#FFD166 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 40px;
+  }
 
-    .tv-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #1E293B;
-    }
+  .container {
+    width: 100%;
+    max-width: 480px;
+  }
 
-    .tv-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: 4px 4px 0px #1E293B;
-    }
+  /* ヘッダー */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
 
-    /* タイトルロゴの縁取り風テキスト */
-    .title-stroke {
-      text-shadow:
-        -2px -2px 0 #1E293B,
-         2px -2px 0 #1E293B,
-        -2px  2px 0 #1E293B,
-         2px  2px 0 #1E293B,
-         0px  5px 0 #1E293B;
-    }
+  .badge-live {
+    background: var(--danger);
+    color: #fff;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0.05em;
+  }
 
-    /* マイク録音中のパルスアニメーション */
-    @keyframes pulse-ring {
-      0% { transform: scale(0.85); opacity: 0.8; }
-      70% { transform: scale(1.4); opacity: 0; }
-      100% { transform: scale(1.4); opacity: 0; }
-    }
-    .mic-pulse::before {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 9999px;
-      background-color: #EF4444;
-      animation: pulse-ring 1.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-      z-index: 0;
-    }
+  .badge-live::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
 
-    /* スタンプ風のランクバッジ */
-    @keyframes stamp-in {
-      0% { transform: scale(2.5) rotate(-15deg); opacity: 0; }
-      70% { transform: scale(0.9) rotate(4deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-3deg); opacity: 1; }
-    }
-    .rank-stamp {
-      animation: stamp-in 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
 
-    /* 自主規制（黒塗りモザイク） */
-    .censored-bar {
-      background-color: #1E293B;
-      color: #1E293B;
-      border-radius: 4px;
-      padding: 2px 8px;
-      user-select: none;
-      position: relative;
-      cursor: pointer;
-    }
-    .censored-bar::after {
-      content: '【自主規制】タップで解除';
-      color: #FACC15;
-      font-size: 0.75rem;
-      font-weight: 800;
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .censored-bar.revealed {
-      background-color: #FEE2E2;
-      color: #DC2626;
-    }
-    .censored-bar.revealed::after {
-      display: none;
-    }
+  .sound-toggle {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--border);
+  }
 
-    /* トースト通知 */
-    #toast {
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-  </style>
+  /* カード共通 */
+  .card {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 18px;
+    box-shadow: 6px 6px 0 var(--border);
+    margin-bottom: 16px;
+  }
+
+  /* タイトル画面 */
+  .title-hero {
+    text-align: center;
+    padding: 10px 0 16px;
+  }
+
+  .title-sub {
+    display: inline-block;
+    background: var(--accent);
+    border: 2px solid var(--border);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-shadow: 2px 2px 0 var(--accent);
+  }
+
+  .title-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  /* モード切替タブ */
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #F1F3F5;
+    padding: 6px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    margin: 16px 0;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: 0.15s;
+  }
+
+  .mode-btn.active {
+    background: #fff;
+    color: var(--text);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+  }
+
+  /* ボタン */
+  .btn-main {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--border);
+    transition: transform 0.08s, box-shadow 0.08s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-main:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--border);
+  }
+
+  .btn-secondary {
+    width: 100%;
+    background: #fff;
+    color: var(--text);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--border);
+  }
+
+  .btn-x {
+    width: 100%;
+    background: #0F1419;
+    color: #fff;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .fallback-box {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px dashed #CED4DA;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .fallback-box label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  /* 画面表示制御 */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* カウントダウン・プレイ画面 */
+  .countdown-num {
+    font-size: 84px;
+    font-weight: 900;
+    text-align: center;
+    color: var(--primary);
+    text-shadow: 4px 4px 0 var(--border);
+    padding: 40px 0;
+    animation: pop 0.4s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .timer-bar-wrap {
+    width: 100%;
+    height: 16px;
+    background: #E9ECEF;
+    border: 2.5px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--success);
+    transition: width 0.05s linear, background-color 0.2s;
+  }
+
+  .timer-text {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
+  }
+
+  .odai-box {
+    background: #FFF3BF;
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 14px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .odai-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #862E08;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .odai-text {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .odai-kana {
+    font-size: 13px;
+    color: #5C5F66;
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  .live-transcript {
+    min-height: 54px;
+    background: #F8F9FA;
+    border: 2px dashed #ADB5BD;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--secondary);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  /* 手入力エリア */
+  .manual-area {
+    display: none;
+    margin-bottom: 14px;
+  }
+  .manual-area input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2.5px solid var(--border);
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  /* リザルト画面 */
+  .result-banner {
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    font-weight: 900;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .banner-normal { background: #D0EBFF; color: #1864AB; }
+  .banner-perfect { background: #FFD166; color: #5C3C00; }
+  .banner-troll { background: #FFE3E3; color: #C92A2A; }
+  .banner-ng { background: #212529; color: #FFD166; }
+
+  .score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .score-num {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    text-shadow: 2px 2px 0 var(--border);
+  }
+
+  .score-num span {
+    font-size: 16px;
+    color: var(--text);
+    text-shadow: none;
+  }
+
+  .rank-badge {
+    background: var(--accent);
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 16px;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--border);
+  }
+
+  .rank-badge small {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .rank-badge strong {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .shogo-box {
+    background: var(--text);
+    color: #FFD166;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .compare-box {
+    background: #F8F9FA;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .compare-row {
+    margin-bottom: 10px;
+  }
+  .compare-row:last-child { margin-bottom: 0; }
+
+  .compare-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .compare-val {
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.4;
+    word-break: break-all;
+  }
+
+  .diff-miss {
+    color: #fff;
+    background: var(--danger);
+    padding: 0 3px;
+    border-radius: 4px;
+    margin: 0 1px;
+  }
+
+  .censored-bar {
+    background: #1E1E24;
+    color: #FFD166;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: inline-block;
+  }
+
+  /* 数値グリッド */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-item {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-item small {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .stat-item strong {
+    font-size: 17px;
+    font-weight: 900;
+  }
+
+  /* AI読み上げ再生エリア */
+  .audio-box {
+    background: #EEF2FF;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  .audio-title {
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .audio-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .btn-voice {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--border);
+  }
+  .btn-voice:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--border);
+  }
+
+  /* くだらない大喜利分析リスト */
+  .analysis-section-title {
+    font-size: 13px;
+    font-weight: 900;
+    background: var(--accent);
+    border: 2px solid var(--border);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .analysis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .analysis-row {
+    background: #FFFDF7;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .analysis-key {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 3px;
+  }
+
+  .analysis-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start py-4 px-3 sm:py-8">
+<body>
 
-  <!-- メインコンテナ（スマホ縦画面最適化・PCではカード表示） -->
-  <main class="w-full max-w-md mx-auto flex flex-col gap-4">
+<div class="container">
+  <header>
+    <div class="badge-live">ON AIR｜軽量・確実認識版</div>
+    <button class="sound-toggle" id="btnSound">🔊 効果音ON</button>
+  </header>
 
-    <!-- ヘッダーバー -->
-    <header class="flex items-center justify-between px-2">
-      <div class="flex items-center gap-2">
-        <span class="bg-red-500 text-white text-xs font-black px-2.5 py-1 rounded-full border-2 border-slate-900 shadow-sm">
-          <i class="fa-solid fa-microphone-lines mr-1"></i>ON AIR
-        </span>
-        <span class="text-xs font-extrabold text-slate-600">維持費0円ブラウザ完結版</span>
+  <!-- 1. タイトル画面 -->
+  <section id="screenTitle" class="screen active">
+    <div class="card">
+      <div class="title-hero">
+        <div class="title-sub">🎙️ 3秒滑舌タイムアタック</div>
+        <h1>それ、言えてる？</h1>
+        <p class="title-desc">
+          お題を3秒以内に早口で言い切れ！<br>
+          AIがあなたの滑舌・速度・噛みっぷりを徹底解剖します。
+        </p>
       </div>
-      <button id="btn-sound-toggle" class="text-xs font-bold bg-white px-3 py-1.5 rounded-full border-2 border-slate-900 shadow-sm hover:bg-slate-100" title="効果音のオン/オフ">
-        <i class="fa-solid fa-volume-high text-amber-500 mr-1"></i>効果音ON
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeDaily">📅 今日の1題<br><small style="font-weight:600;">みんな同じ条件</small></button>
+        <button class="mode-btn" id="modeRandom">🎲 ランダム出題<br><small style="font-weight:600;">全28問から挑戦</small></button>
+      </div>
+
+      <button class="btn-main" id="btnStart">
+        🎤 スタートして挑戦する
       </button>
-    </header>
 
-    <!-- ==========================================
-         1. タイトル画面
-         ========================================== -->
-    <section id="screen-title" class="tv-card p-6 flex flex-col items-center text-center gap-5">
-      <div class="mt-1">
-        <div class="inline-block bg-amber-300 text-slate-900 text-xs font-black px-3 py-1 rounded-full border-2 border-slate-900 mb-2 transform -rotate-2">
-          制限時間3秒の滑舌バトル！
-        </div>
-        <h1 class="text-4xl sm:text-5xl font-black text-amber-400 title-stroke tracking-tight leading-tight">
-          それ、<br>言えてる？
-        </h1>
-      </div>
-
-      <!-- ルール説明ボックス -->
-      <div class="w-full bg-amber-50 border-2 border-slate-900 rounded-2xl p-4 text-left text-sm space-y-2">
-        <p class="font-extrabold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-circle-info text-amber-500 text-base"></i>遊び方ルール
-        </p>
-        <ul class="space-y-1.5 text-slate-700 font-bold text-xs sm:text-sm list-disc list-inside">
-          <li>表示される<span class="text-red-600 font-black">言いにくいお題</span>を制限時間内に言い切れ！</li>
-          <li>AI（風ロジック）があなたの<span class="text-blue-600 font-black">滑舌・速度・噛み具合</span>を徹底解剖！</li>
-          <li>リザルトで<span class="text-purple-600 font-black">自分の噛み声（変声付き）</span>も再生できるぞ！</li>
-        </ul>
-      </div>
-
-      <!-- アクションボタン -->
-      <div class="w-full flex flex-col gap-3">
-        <button id="btn-start-daily" class="tv-btn w-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-900 font-black py-4 px-5 rounded-2xl flex items-center justify-between">
-          <div class="flex items-center gap-3 text-left">
-            <span class="bg-white w-10 h-10 rounded-xl border-2 border-slate-900 flex items-center justify-center text-xl">📅</span>
-            <div>
-              <div class="text-base sm:text-lg leading-tight">今日の1題に挑戦</div>
-              <div id="daily-date-label" class="text-xs font-bold text-slate-800 opacity-90">みんな同じお題でSNS勝負！</div>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-lg"></i>
-        </button>
-
-        <button id="btn-start-random" class="tv-btn w-full bg-sky-400 hover:bg-sky-300 text-slate-900 font-black py-3.5 px-5 rounded-2xl flex items-center justify-between">
-          <div class="flex items-center gap-3 text-left">
-            <span class="bg-white w-10 h-10 rounded-xl border-2 border-slate-900 flex items-center justify-center text-xl">🎲</span>
-            <div>
-              <div class="text-base leading-tight">ランダム出題</div>
-              <div class="text-xs font-bold text-slate-800 opacity-90">全28問からランダムに出題</div>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-lg"></i>
-        </button>
-      </div>
-
-      <!-- マイク許可の案内＆非対応ブラウザ用テストモード切替 -->
-      <div class="w-full pt-2 border-t-2 border-dashed border-slate-200 flex flex-col items-center gap-2">
-        <p class="text-[11px] font-bold text-slate-500">
-          <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>音声データはスマホ内のみで処理され外部送信されません
-        </p>
-        <div id="browser-warning" class="hidden w-full bg-red-50 border-2 border-red-400 rounded-xl p-2.5 text-xs text-red-700 font-bold">
-          ⚠️ お使いのブラウザは音声認識に非対応の可能性があります。下の「手入力テストモード」で遊べます！
-        </div>
-        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer select-none mt-1">
-          <input type="checkbox" id="chk-manual-mode" class="w-4 h-4 accent-amber-500 rounded">
-          <span>声を出せない環境用：テキスト手入力モードで試す</span>
+      <div class="fallback-box">
+        <label>
+          <input type="checkbox" id="chkManual">
+          マイクが使えない環境（テキスト手入力モードで試す）
         </label>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==========================================
-         2. カウントダウン＆プレイ画面
-         ========================================== -->
-    <section id="screen-play" class="hidden tv-card p-6 flex flex-col items-center text-center gap-5">
-      <!-- モード＆制限時間バッジ -->
-      <div class="w-full flex items-center justify-between">
-        <span id="play-mode-badge" class="bg-amber-200 text-slate-900 text-xs font-black px-3 py-1 rounded-full border-2 border-slate-900">
-          今日の1題
-        </span>
-        <span class="text-xs font-black text-slate-600">
-          制限時間: <span id="play-limit-text" class="text-red-600 text-sm">3.50</span>秒
-        </span>
+  <!-- 2. カウントダウン画面 -->
+  <section id="screenCount" class="screen">
+    <div class="card" style="text-align:center;">
+      <p style="font-weight:900; font-size:14px; color:var(--muted);">マイクに向かって準備…</p>
+      <div class="countdown-num" id="countNum">3</div>
+      <p style="font-weight:800; font-size:13px;">表示されたらすぐ言い切ろう！</p>
+    </div>
+  </section>
+
+  <!-- 3. プレイ画面 -->
+  <section id="screenPlay" class="screen">
+    <div class="card">
+      <div class="timer-bar-wrap">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+      <div class="timer-text" id="timerText">残り 3.00 秒</div>
+
+      <div class="odai-box">
+        <div class="odai-label" id="playOdaiTag">TODAY'S CHALLENGE</div>
+        <div class="odai-text" id="playOdaiText">東京特許許可局局長</div>
+        <div class="odai-kana" id="playOdaiKana">とうきょうとっきょきょかきょくきょくちょう</div>
       </div>
 
-      <!-- カウントダウン表示エリア -->
-      <div id="countdown-overlay" class="w-full py-10 flex flex-col items-center justify-center gap-3">
-        <p class="text-sm font-black text-slate-600">マイクに向かって準備してね！</p>
-        <div id="countdown-number" class="text-7xl font-black text-red-500 title-stroke">3</div>
-        <p class="text-xs font-bold text-slate-400">※合図と同時にお題が出ます</p>
+      <div class="live-transcript" id="liveTranscript">
+        🎙️ 聞き取り中…（ハッキリ喋ってね！）
       </div>
 
-      <!-- プレイ中メインエリア -->
-      <div id="active-play-area" class="hidden w-full flex flex-col items-center gap-4">
-        <!-- お題表示カード -->
-        <div class="w-full bg-slate-900 text-white rounded-2xl p-5 border-4 border-amber-400 shadow-inner">
-          <div id="prompt-kana" class="text-xs sm:text-sm font-bold text-amber-300 mb-1 tracking-wider">
-            とうきょうとっきょきょかきょくきょくちょう
-          </div>
-          <div id="prompt-text" class="text-2xl sm:text-3xl font-black leading-snug break-keep">
-            東京特許許可局局長
-          </div>
-        </div>
-
-        <!-- リアルタイムタイマー＆プログレスバー -->
-        <div class="w-full space-y-1.5">
-          <div class="flex justify-between items-end px-1">
-            <span class="text-xs font-black text-slate-600 flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping inline-block"></span>聞き取り中...
-            </span>
-            <span id="timer-display" class="text-2xl font-black text-slate-900 tabular-nums">0.00<span class="text-xs ml-0.5">秒</span></span>
-          </div>
-          <div class="w-full h-4 bg-slate-200 rounded-full border-2 border-slate-900 overflow-hidden">
-            <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 transition-all duration-75" style="width: 100%;"></div>
-          </div>
-        </div>
-
-        <!-- リアルタイム音声認識プレビュー or 手入力欄 -->
-        <div id="voice-live-box" class="w-full min-h-[64px] bg-slate-100 border-2 border-dashed border-slate-400 rounded-xl p-3 flex flex-col items-center justify-center">
-          <span class="text-[10px] font-bold text-slate-400 mb-0.5">AIのリアルタイム聞き取り</span>
-          <p id="interim-transcript" class="text-sm font-extrabold text-slate-700 break-all">（声を出してください...）</p>
-        </div>
-
-        <div id="manual-input-box" class="hidden w-full space-y-2">
-          <input type="text" id="manual-input-field" placeholder="ここにお題を急いで入力！" class="w-full border-3 border-slate-900 rounded-xl px-4 py-3 font-bold text-base focus:outline-none focus:ring-2 focus:ring-amber-400">
-        </div>
-
-        <!-- マイクアイコン＆言い切ったボタン -->
-        <div class="w-full pt-2 flex flex-col items-center gap-3">
-          <div id="mic-indicator" class="relative w-14 h-14 bg-red-500 text-white rounded-full border-3 border-slate-900 flex items-center justify-center text-2xl mic-pulse">
-            <i class="fa-solid fa-microphone z-10"></i>
-          </div>
-
-          <button id="btn-finish-say" class="tv-btn w-full bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black text-lg py-3.5 px-6 rounded-2xl">
-            <i class="fa-solid fa-check-circle mr-1.5"></i>言い切った！（ストップ）
-          </button>
-        </div>
+      <div class="manual-area" id="manualArea">
+        <input type="text" id="manualInput" placeholder="ここに喋ったつもりの文字を入力…">
       </div>
-    </section>
 
-    <!-- ==========================================
-         3. 解析中ローディング演出
-         ========================================== -->
-    <section id="screen-analyzing" class="hidden tv-card p-8 flex flex-col items-center justify-center text-center gap-4">
-      <div class="w-16 h-16 border-4 border-slate-900 border-t-amber-400 rounded-full animate-spin"></div>
-      <h2 class="text-xl font-black text-slate-900">AIが声紋と滑舌を徹底解剖中...</h2>
-      <p id="analyzing-subtext" class="text-xs font-bold text-slate-500">舌の回転数と噛み具合を計算しています</p>
-    </section>
+      <button class="btn-main" id="btnFinishEarly" style="background:var(--secondary);">
+        ✋ 言い切った！（ストップ）
+      </button>
+    </div>
+  </section>
 
-    <!-- ==========================================
-         4. リザルト画面（徹底解剖レポート）
-         ========================================== -->
-    <section id="screen-result" class="hidden flex flex-col gap-4">
+  <!-- 4. リザルト画面 -->
+  <section id="screenResult" class="screen">
+    <div class="card">
+      <div class="result-banner banner-normal" id="resBanner">判定完了！</div>
 
-      <!-- メインスコアカード -->
-      <div id="result-main-card" class="tv-card p-5 flex flex-col items-center text-center gap-3 relative overflow-hidden">
-        <!-- 特殊称号・イースターエッグバナー -->
-        <div id="special-banner" class="hidden w-full bg-red-600 text-white text-xs font-black py-1.5 px-3 rounded-xl border-2 border-slate-900 animate-bounce">
-          🚨 特殊判定発動！
+      <div class="score-header">
+        <div>
+          <div style="font-size:12px; font-weight:900; color:var(--muted);">総合滑舌スコア</div>
+          <div class="score-num" id="resScore">0<span> / 1000点</span></div>
         </div>
-
-        <div class="w-full flex justify-between items-start">
-          <div class="text-left">
-            <span class="text-xs font-extrabold text-slate-500">総合滑舌スコア</span>
-            <div class="flex items-baseline gap-1">
-              <span id="res-score" class="text-5xl font-black text-slate-900 tracking-tight">842</span>
-              <span class="text-sm font-extrabold text-slate-500">/ 1000点</span>
-            </div>
-          </div>
-
-          <!-- ランクスタンプ -->
-          <div id="res-rank-badge" class="rank-stamp bg-amber-300 border-3 border-slate-900 rounded-2xl px-4 py-2 shadow-md transform -rotate-3">
-            <div class="text-[10px] font-black text-slate-700 leading-none">RANK</div>
-            <div id="res-rank" class="text-3xl font-black text-red-600 leading-tight">S</div>
-          </div>
-        </div>
-
-        <!-- 称号バッジ -->
-        <div class="w-full bg-slate-900 text-amber-300 py-2 px-4 rounded-xl font-black text-base sm:text-lg border-2 border-amber-400">
-          称号：【<span id="res-title">光速の滑舌マスター</span>】
-        </div>
-
-        <!-- ガチ評価：お題 vs AIの認識結果（赤字ハイライト比較） -->
-        <div class="w-full bg-slate-50 border-2 border-slate-900 rounded-2xl p-3.5 text-left space-y-2.5">
-          <div>
-            <div class="text-[11px] font-extrabold text-slate-500">お題</div>
-            <div id="res-prompt-display" class="text-sm font-black text-slate-800">東京特許許可局局長</div>
-          </div>
-          <div class="border-t border-slate-200 pt-2">
-            <div class="flex justify-between items-center mb-1">
-              <span class="text-[11px] font-extrabold text-slate-500">AIの聞き取り結果（ズレは赤字）</span>
-              <span id="res-accuracy-pill" class="bg-emerald-100 text-emerald-800 text-xs font-black px-2 py-0.5 rounded-md border border-emerald-400">
-                一致率 92.3%
-              </span>
-            </div>
-            <div id="res-recognized-display" class="text-base sm:text-lg font-black text-slate-900 bg-white p-2.5 rounded-xl border border-slate-300 break-all">
-              東京特許<span class="text-red-600 underline decoration-wavy">去客</span>局長
-            </div>
-          </div>
-
-          <!-- タイム＆秒速文字数 -->
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-              <div class="text-[10px] font-bold text-slate-500">発声タイム</div>
-              <div class="text-sm font-black text-slate-900">
-                <span id="res-time">1.84</span>秒 <span class="text-[10px] text-slate-400">/ <span id="res-limit">3.50</span>秒</span>
-              </div>
-            </div>
-            <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-              <div class="text-[10px] font-bold text-slate-500">発声スピード</div>
-              <div class="text-sm font-black text-blue-600">
-                <span id="res-speed">8.2</span> <span class="text-[10px] text-slate-500">文字/秒</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 自分の声再生＆ボイスチェンジャーエリア -->
-        <div id="voice-playback-panel" class="w-full bg-indigo-50 border-2 border-slate-900 rounded-2xl p-3.5 text-left space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-indigo-950 flex items-center gap-1.5">
-              <i class="fa-solid fa-headphones text-indigo-600"></i>自分の噛み声を聴き返す
-            </span>
-            <span id="audio-status-label" class="text-[10px] font-bold text-indigo-600">録音完了！</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-play-normal" class="tv-btn bg-white hover:bg-indigo-100 text-slate-900 text-xs font-black py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-play text-indigo-600"></i>通常再生
-            </button>
-            <button id="btn-play-slow" class="tv-btn bg-white hover:bg-indigo-100 text-slate-900 text-xs font-black py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-wine-bottle text-purple-600"></i>スロー(酔っ払い)
-            </button>
-            <button id="btn-play-helium" class="tv-btn bg-white hover:bg-indigo-100 text-slate-900 text-xs font-black py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa- helium text-pink-500">🎈</i>ヘリウム(高音)
-            </button>
-            <button id="btn-play-model" class="tv-btn bg-amber-200 hover:bg-amber-300 text-slate-900 text-xs font-black py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-robot text-slate-800"></i>AIお手本ボイス
-            </button>
-          </div>
+        <div class="rank-badge">
+          <small>RANK</small>
+          <strong id="resRank">B</strong>
         </div>
       </div>
 
-      <!-- くだらない大喜利・サプライズ徹底解剖カード -->
-      <div class="tv-card p-5 space-y-3">
-        <div class="flex items-center gap-2 border-b-2 border-slate-900 pb-2">
-          <span class="bg-pink-500 text-white text-xs font-black px-2.5 py-0.5 rounded-md border border-slate-900">AI徹底解剖</span>
-          <h3 class="text-sm font-black text-slate-900">あなたの滑舌・精密検査レポート</h3>
+      <div class="shogo-box" id="resShogo">称号：【見習いアナウンサー】</div>
+
+      <!-- お題とAI認識結果の比較 -->
+      <div class="compare-box">
+        <div class="compare-row">
+          <div class="compare-label"><span>お題</span></div>
+          <div class="compare-val" id="resOdai">東京特許許可局局長</div>
         </div>
-
-        <div class="space-y-2.5 text-xs sm:text-sm">
-          <div class="bg-amber-50 p-3 rounded-xl border border-amber-300 flex justify-between items-center">
-            <span class="font-bold text-slate-600">🎂 推定・滑舌年齢</span>
-            <span id="funny-age" class="font-black text-base text-slate-900">推定 78歳</span>
+        <div class="compare-row">
+          <div class="compare-label">
+            <span>AIの聞き取り結果（ズレは赤字）</span>
+            <span id="resAccuracyBadge" style="color:var(--primary); font-weight:900;">一致率 0%</span>
           </div>
-
-          <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 space-y-1">
-            <div class="font-bold text-sky-900 text-xs">👅 舌のコンディション</div>
-            <div id="funny-tongue" class="font-extrabold text-slate-800">舌が3回転して軽い捻挫を起こしています。</div>
-          </div>
-
-          <div class="bg-rose-50 p-3 rounded-xl border border-rose-200 space-y-1">
-            <div class="font-bold text-rose-900 text-xs">🔍 結果の原因（AIの勝手な推測）</div>
-            <div id="funny-reason" class="font-extrabold text-slate-800">気合いが空回りして舌が前歯に衝突しました。</div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 space-y-1">
-              <div class="font-bold text-emerald-900 text-[11px]">💼 向いている職業</div>
-              <div id="funny-job" class="font-extrabold text-slate-800 text-xs">呪文を唱える魔法使い</div>
-            </div>
-            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 space-y-1">
-              <div class="font-bold text-purple-900 text-[11px]">🔥 消費カロリー</div>
-              <div id="funny-calorie" class="font-extrabold text-slate-800 text-xs">0.04 kcal (うまい棒1/1000本)</div>
-            </div>
-          </div>
-
-          <!-- AIからの総評コメント -->
-          <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-1">
-            <div class="text-[11px] font-bold text-amber-400 flex items-center gap-1">
-              <i class="fa-solid fa-comment-dots"></i>AI審査員からの一言
-            </div>
-            <p id="funny-comment" class="text-xs sm:text-sm font-bold leading-relaxed">
-              後半完全に諦めましたね？でもその潔さは嫌いじゃありません。
-            </p>
-          </div>
+          <div class="compare-val" id="resHeard">---</div>
         </div>
       </div>
 
-      <!-- SNSシェア＆リトライボタンエリア -->
-      <div class="tv-card p-5 space-y-3">
-        <div class="text-center text-xs font-black text-slate-600">
-          ＼ 噛み具合をみんなに自慢しよう！ ／
+      <!-- 数値データ -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <small>発声タイム</small>
+          <strong id="resTime">0.00秒</strong>
         </div>
-
-        <button id="btn-share-x" class="tv-btn w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 text-base">
-          <i class="fa-brands fa-x-twitter text-lg"></i>X（Twitter）で結果をポスト
-        </button>
-
-        <button id="btn-copy-result" class="tv-btn w-full bg-white hover:bg-slate-100 text-slate-900 font-black py-3 px-5 rounded-2xl flex items-center justify-center gap-2 text-sm">
-          <i class="fa-regular fa-copy"></i>結果をテキストコピー（LINE等用）
-        </button>
-
-        <div class="grid grid-cols-2 gap-3 pt-2">
-          <button id="btn-retry-same" class="tv-btn bg-amber-300 hover:bg-amber-200 text-slate-900 font-black py-3 px-3 rounded-xl text-xs sm:text-sm">
-            <i class="fa-solid fa-rotate-right mr-1"></i>同じお題でリベンジ
-          </button>
-          <button id="btn-next-random" class="tv-btn bg-sky-300 hover:bg-sky-200 text-slate-900 font-black py-3 px-3 rounded-xl text-xs sm:text-sm">
-            <i class="fa-solid fa-shuffle mr-1"></i>別のお題へ
-          </button>
+        <div class="stat-item">
+          <small>発声スピード</small>
+          <strong id="resSpeed">0.0 文字/秒</strong>
         </div>
-
-        <button id="btn-back-title" class="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-800 pt-1 underline">
-          トップ画面に戻る
-        </button>
       </div>
 
-    </section>
+      <!-- AIボイス再生（誤変換の読み上げ＆お手本） -->
+      <div class="audio-box">
+        <div class="audio-title">
+          <span>🔊 AIボイスで聴き比べる</span>
+          <span style="font-size:11px; color:var(--secondary);">タップで再生</span>
+        </div>
+        <div class="audio-btns">
+          <button class="btn-voice" id="btnSpeakHeardNormal">🗣️ 誤変換をそのまま再生</button>
+          <button class="btn-voice" id="btnSpeakHeardSlow">🥴 酔っ払いスロー再生</button>
+          <button class="btn-voice" id="btnSpeakHeardHigh">🎈 ヘリウム高音再生</button>
+          <button class="btn-voice" id="btnSpeakModel" style="background:#FFF3BF;">👑 お手本ボイス</button>
+        </div>
+      </div>
 
-  </main>
+      <button class="btn-x" id="btnShareX">
+        𝕏 この結果をポストして自慢する
+      </button>
+      <button class="btn-secondary" id="btnRetry">
+        🔄 もう一回挑戦する
+      </button>
+    </div>
 
-  <!-- トースト通知（alert代替） -->
-  <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white text-xs font-black px-4 py-3 rounded-full border-2 border-amber-400 shadow-xl opacity-0 pointer-events-none z-50 whitespace-nowrap">
-    クリップボードにコピーしました！
-  </div>
+    <!-- くだらない大喜利評価カード -->
+    <div class="card">
+      <div class="analysis-section-title">🔬 AIの勝手な滑舌・精密検査レポート</div>
+      <div class="analysis-list" id="analysisList">
+        <!-- JSで動的生成 -->
+      </div>
+    </div>
+  </section>
+</div>
 
-  <script>
-    /**
-     * =========================================================================
-     * 早口言葉タイムアタック「それ、言えてる？」メインロジック
-     * 維持費0円・完全クライアントサイド完結型
-     * =========================================================================
-     */
+<script>
+// ==========================================
+// 1. お題データ（早口言葉＆噛みやすい実在ワード）
+// ==========================================
+const ODAI_LIST = [
+  { text: "東京特許許可局局長", kana: "とうきょうとっきょきょかきょくきょくちょう", limit: 3.4 },
+  { text: "生麦生米生卵", kana: "なまむぎなまごめなまたまご", limit: 3.0 },
+  { text: "赤巻紙青巻紙黄巻紙", kana: "あかまきがみあおまきがみきまきがみ", limit: 3.2 },
+  { text: "すもももももももものうち", kana: "すもももももももものうち", limit: 3.0 },
+  { text: "隣の客はよく柿食う客だ", kana: "となりのきゃくはよくかきくうきゃくだ", limit: 3.3 },
+  { text: "坊主が屏風に上手に坊主の絵を描いた", kana: "ぼうずがびょうぶにじょうずにぼうずのえをかいた", limit: 3.8 },
+  { text: "庭には二羽ニワトリがいる", kana: "にわにはにわにわとりがいる", limit: 3.0 },
+  { text: "きゃりーぱみゅぱみゅ", kana: "きゃりーぱみゅぱみゅ", limit: 2.8 },
+  { text: "魔術師手術中", kana: "まじゅつししゅじゅつちゅう", limit: 3.0 },
+  { text: "肩たたき機", kana: "かたたたきき", limit: 2.6 },
+  { text: "除雪車除雪作業中", kana: "じょせつしゃじょせつさぎょうちゅう", limit: 3.2 },
+  { text: "新春シャンソンショー", kana: "しんしゅんしゃんそんしょー", limit: 3.0 },
+  { text: "バスガス爆発", kana: "ばすがすばくはつ", limit: 2.8 },
+  { text: "バナナの謎はまだ謎なのだぞ", kana: "ばななのなぞはまだなぞなのだぞ", limit: 3.3 },
+  { text: "ブラジル人のミラクルビラ配り", kana: "ぶらじるじんのみらくるびらくばり", limit: 3.5 },
+  { text: "ラバかロバかロバかラバか分からない", kana: "らばかろばかろばからばかわからない", limit: 3.6 },
+  { text: "貨客船の旅客", kana: "かきゃくせんのりょかく", limit: 2.8 },
+  { text: "老若男女", kana: "ろうにゃくなんにょ", limit: 2.6 },
+  { text: "旅客機の旅客", kana: "りょかくきのりょかく", limit: 2.8 },
+  { text: "美術室技術室手術室", kana: "びじゅつしつぎじゅつしつしゅじゅつしつ", limit: 3.5 },
+  { text: "蛙ぴょこぴょこみぴょこぴょこ", kana: "かえるぴょこぴょこみぴょこぴょこ", limit: 3.3 },
+  { text: "青巻紙赤巻紙黄巻紙", kana: "あおまきがみあかまきがみきまきがみ", limit: 3.2 },
+  { text: "高速増殖炉もんじゅ", kana: "こうそくぞうしょくろもんじゅ", limit: 3.2 },
+  { text: "炙りカルビ", kana: "あぶりかるび", limit: 2.5 },
+  { text: "竹藪に竹立てかけた", kana: "たけやぶにたけたてかけた", limit: 3.0 },
+  { text: "特許許可局", kana: "とっきょきょかきょく", limit: 2.6 },
+  { text: "骨粗鬆症訴訟勝訴", kana: "こつそしょうしょうそしょうしょうそ", limit: 3.5 },
+  { text: "打者走者勝者走査", kana: "だしゃそうしゃしょうしゃそうさ", limit: 3.2 }
+];
 
-    // --- 1. お題データベース（28種類：噛みやすく誤変換が面白いラインナップ） ---
-    const PROMPTS = [
-      { text: "東京特許許可局局長", kana: "とうきょうとっきょきょかきょくきょくちょう", limit: 3.5 },
-      { text: "赤巻紙青巻紙黄巻紙", kana: "あかまきがみあおまきがみきまきがみ", limit: 3.5 },
-      { text: "きゃりーぱみゅぱみゅ", kana: "きゃりーぱみゅぱみゅ", limit: 3.0 },
-      { text: "バナナの謎はまだ謎なのだぞ", kana: "ばななのなぞはまだなぞなのだぞ", limit: 3.5 },
-      { text: "魔術師手術中", kana: "まじゅつししゅじゅつちゅう", limit: 3.0 },
-      { text: "農商務省特許局", kana: "のうしょうむしょうとっきょきょく", limit: 3.2 },
-      { text: "老若男女", kana: "ろうにゃくなんにょ", limit: 2.8 },
-      { text: "坊主が屏風に上手に坊主の絵を描いた", kana: "ぼうずがびょうぶにじょうずにぼうずのえをかいた", limit: 4.2 },
-      { text: "隣の客はよく柿食う客だ", kana: "となりのきゃくはよくかきくうきゃくだ", limit: 3.5 },
-      { text: "生麦生米生卵", kana: "なまむぎなまごめなまたまご", limit: 3.2 },
-      { text: "すもももももももものうち", kana: "すもももももももものうち", limit: 3.2 },
-      { text: "新春シャンソンショー", kana: "しんしゅんしゃんそんしょー", limit: 3.0 },
-      { text: "バスガス爆発", kana: "ばすがすばくはつ", limit: 2.8 },
-      { text: "青巻紙赤巻紙黄巻紙", kana: "あおまきがみあかまきがみきまきがみ", limit: 3.5 },
-      { text: "カエルぴょこぴょこ三ぴょこぴょこ", kana: "かえるぴょこぴょこみぴょこぴょこ", limit: 3.8 },
-      { text: "庭には二羽ニワトリがいる", kana: "にわにはにわにわとりがいる", limit: 3.5 },
-      { text: "肩固かったから買った肩たたき機", kana: "かたかたかったからかったかたたたきき", limit: 4.0 },
-      { text: "打者走者勝者走査", kana: "だしゃそうしゃしょうしゃそうさ", limit: 3.5 },
-      { text: "除雪車除雪作業中", kana: "じょせつしゃじょせつさぎょうちゅう", limit: 3.5 },
-      { text: "貨客船の旅客", kana: "かきゃくせんのりょかく", limit: 3.0 },
-      { text: "ブラジル人のミラクルビラ配り", kana: "ぶらじるじんのみらくるびらくばり", limit: 3.8 },
-      { text: "骨粗鬆症訴訟勝訴", kana: "こつそしょうしょうそしょうしょうそ", limit: 3.8 },
-      { text: "アンドロメダ座だぞ", kana: "あんどろめだざだぞ", limit: 3.0 },
-      { text: "マグマ大使のママ", kana: "まぐまたいしのまま", limit: 3.0 },
-      { text: "瓜売りが瓜売りに来て瓜売り残し", kana: "うりうりがうりうりにきてうりうりのこし", limit: 4.0 },
-      { text: "高速増殖炉もんじゅ", kana: "こうそくぞうしょくろもんじゅ", limit: 3.2 },
-      { text: "輸出車輸出湯輸出酢", kana: "ゆしゅつしゃゆしゅつゆゆしゅつす", limit: 3.8 },
-      { text: "新設診察室視察", kana: "しんせつしんさつしつしさつ", limit: 3.5 }
-    ];
+// ==========================================
+// 2. 状態管理 & DOM取得
+// ==========================================
+let gameMode = "daily"; // "daily" or "random"
+let soundEnabled = true;
+let currentOdai = null;
+let startTime = 0;
+let timerInterval = null;
+let recognition = null;
+let finalTranscript = "";
+let interimTranscript = "";
+let isPlaying = false;
+let lastResultData = null;
 
-    // 自前NGワードリスト（過激な言葉・差別・下ネタの簡易フィルター）
-    const CUSTOM_NG_WORDS = [
-      "死ね", "しね", "殺す", "ころす", "うんこ", "うんち", "ちんこ", "まんこ",
-      "セックス", "おっぱい", "きんたま", "バカ", "アホ", "キチガイ", "くそ", "クソ"
-    ];
+const $ = (id) => document.getElementById(id);
 
-    // --- 2. アプリケーション状態管理 ---
-    const state = {
-      soundEnabled: true,
-      manualMode: false,
-      currentMode: 'daily', // 'daily' | 'random'
-      currentPrompt: null,
-      isPlaying: false,
-      startTime: 0,
-      elapsedTime: 0,
-      timerInterval: null,
-      recognition: null,
-      finalTranscript: '',
-      interimTranscript: '',
-      mediaRecorder: null,
-      audioChunks: [],
-      audioBlob: null,
-      audioUrl: null,
-      activeAudioElement: null,
-      lastResultData: null
+// 効果音（Web Audio APIで0円生成）
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playBeep(freq = 520, duration = 0.12, type = "sine") {
+  if (!soundEnabled) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+// ==========================================
+// 3. 画面切り替え＆モード選択
+// ==========================================
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $(screenId).classList.add("active");
+}
+
+$("btnSound").addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  $("btnSound").textContent = soundEnabled ? "🔊 効果音ON" : "🔇 効果音OFF";
+});
+
+$("modeDaily").addEventListener("click", () => {
+  gameMode = "daily";
+  $("modeDaily").classList.add("active");
+  $("modeRandom").classList.remove("active");
+});
+
+$("modeRandom").addEventListener("click", () => {
+  gameMode = "random";
+  $("modeRandom").classList.add("active");
+  $("modeDaily").classList.remove("active");
+});
+
+// 日付ベースのお題取得
+function getOdai() {
+  if (gameMode === "daily") {
+    const now = new Date();
+    const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    return ODAI_LIST[seed % ODAI_LIST.length];
+  } else {
+    return ODAI_LIST[Math.floor(Math.random() * ODAI_LIST.length)];
+  }
+}
+
+// ==========================================
+// 4. 音声認識の準備（録音なし・単体起動で競合回避）
+// ==========================================
+function setupSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return null;
+  const rec = new SpeechRecognition();
+  rec.lang = "ja-JP";
+  rec.interimResults = true;
+  rec.continuous = true;
+  return rec;
+}
+
+$("btnStart").addEventListener("click", () => {
+  playBeep(660, 0.1);
+  currentOdai = getOdai();
+  finalTranscript = "";
+  interimTranscript = "";
+
+  const isManual = $("chkManual").checked;
+  if (!isManual) {
+    recognition = setupSpeechRecognition();
+    if (!recognition) {
+      alert("お使いのブラウザは音声認識に対応していないため、手入力モードに切り替えます。");
+      $("chkManual").checked = true;
+    }
+  }
+
+  startCountdown();
+});
+
+function startCountdown() {
+  showScreen("screenCount");
+  let count = 3;
+  $("countNum").textContent = count;
+  playBeep(440, 0.12);
+
+  const cdInterval = setInterval(() => {
+    count--;
+    if (count > 0) {
+      $("countNum").textContent = count;
+      playBeep(440, 0.12);
+    } else {
+      clearInterval(cdInterval);
+      playBeep(880, 0.22);
+      startGame();
+    }
+  }, 850);
+}
+
+// ==========================================
+// 5. ゲーム本編（タイムアタック）
+// ==========================================
+function startGame() {
+  showScreen("screenPlay");
+  isPlaying = true;
+  const isManual = $("chkManual").checked;
+
+  $("playOdaiTag").textContent = gameMode === "daily" ? "📅 今日の1題（共通ルール）" : "🎲 ランダムチャレンジ";
+  $("playOdaiText").textContent = currentOdai.text;
+  $("playOdaiKana").textContent = currentOdai.kana;
+
+  if (isManual) {
+    $("liveTranscript").style.display = "none";
+    $("manualArea").style.display = "block";
+    $("manualInput").value = "";
+    $("manualInput").focus();
+  } else {
+    $("liveTranscript").style.display = "flex";
+    $("liveTranscript").textContent = "🎙️ 聞き取り中…（今すぐ喋って！）";
+    $("manualArea").style.display = "none";
+
+    // 音声認識イベント設定
+    recognition.onresult = (event) => {
+      let interim = "";
+      let finalStr = "";
+      for (let i = 0; i < event.results.length; i++) {
+        const res = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalStr += res;
+        } else {
+          interim += res;
+        }
+      }
+      finalTranscript = finalStr;
+      interimTranscript = interim;
+      const displayStr = (finalTranscript + interimTranscript).trim();
+      if (displayStr) {
+        $("liveTranscript").textContent = "🗣️「" + displayStr + "」";
+      }
     };
 
-    // --- 3. DOM要素の取得 ---
-    const screens = {
-      title: document.getElementById('screen-title'),
-      play: document.getElementById('screen-play'),
-      analyzing: document.getElementById('screen-analyzing'),
-      result: document.getElementById('screen-result')
+    recognition.onerror = (e) => {
+      console.warn("SpeechRecognition error:", e.error);
     };
 
-    // --- 4. 効果音生成（Web Audio API：外部音源ファイル不要） ---
-    let audioCtx = null;
-    function playBeep(freq = 440, duration = 0.12, type = 'sine') {
-      if (!state.soundEnabled) return;
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        console.warn('AudioContext error:', e);
-      }
+    try {
+      recognition.start();
+    } catch (e) {
+      console.warn(e);
+    }
+  }
+
+  startTime = performance.now();
+  const limitMs = currentOdai.limit * 1000;
+
+  timerInterval = setInterval(() => {
+    const elapsed = performance.now() - startTime;
+    const remain = Math.max(0, limitMs - elapsed);
+    const pct = (remain / limitMs) * 100;
+
+    $("timerBar").style.width = pct + "%";
+    if (pct < 30) {
+      $("timerBar").style.background = "var(--danger)";
+    } else if (pct < 60) {
+      $("timerBar").style.background = "var(--accent)";
+    } else {
+      $("timerBar").style.background = "var(--success)";
     }
 
-    function playFanfare(isGood = true) {
-      if (!state.soundEnabled) return;
-      if (isGood) {
-        setTimeout(() => playBeep(523.25, 0.12, 'triangle'), 0);
-        setTimeout(() => playBeep(659.25, 0.12, 'triangle'), 110);
-        setTimeout(() => playBeep(783.99, 0.12, 'triangle'), 220);
-        setTimeout(() => playBeep(1046.50, 0.35, 'triangle'), 330);
-      } else {
-        setTimeout(() => playBeep(300, 0.18, 'sawtooth'), 0);
-        setTimeout(() => playBeep(240, 0.35, 'sawtooth'), 180);
-      }
+    $("timerText").textContent = `残り ${(remain / 1000).toFixed(2)} 秒`;
+
+    if (remain <= 0) {
+      finishGame(true);
     }
+  }, 30);
+}
 
-    // --- 5. トースト通知 ---
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2400);
+$("btnFinishEarly").addEventListener("click", () => {
+  if (isPlaying) finishGame(false);
+});
+
+function finishGame(isTimeout) {
+  if (!isPlaying) return;
+  isPlaying = false;
+  clearInterval(timerInterval);
+  playBeep(330, 0.25, "triangle");
+
+  const elapsedSec = Math.min(currentOdai.limit, (performance.now() - startTime) / 1000);
+  const isManual = $("chkManual").checked;
+
+  if (isManual) {
+    const heard = $("manualInput").value.trim();
+    evaluateResult(heard, elapsedSec);
+    return;
+  }
+
+  // 音声認識の確定文字を確実に取り込むため0.55秒だけ猶予を持たせて停止
+  $("liveTranscript").textContent = "⏳ AIが音声を解析中…";
+  setTimeout(() => {
+    try {
+      if (recognition) recognition.stop();
+    } catch (e) {}
+
+    setTimeout(() => {
+      const heard = (finalTranscript || interimTranscript || "").trim();
+      evaluateResult(heard, elapsedSec);
+    }, 250);
+  }, 550);
+}
+
+// ==========================================
+// 6. 文字列正規化＆レーベンシュタイン距離（一致率計算）
+// ==========================================
+function toHiragana(str) {
+  return str
+    .replace(/[\u30a1-\u30f6]/g, m => String.fromCharCode(m.charCodeAt(0) - 0x60))
+    .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s、。！？・「」『』（）\(\)\.,!?ー～〜]/g, "")
+    .toLowerCase();
+}
+
+// 漢字混じりの音声認識結果をある程度よみがなに寄せる簡易変換
+function normalizeJapanese(raw) {
+  let s = raw;
+  const dict = {
+    "東京": "とうきょう", "特許": "とっきょ", "許可": "きょか", "局": "きょく", "局長": "きょくちょう",
+    "生麦": "なまむぎ", "生米": "なまごめ", "生卵": "なまたまご",
+    "赤": "あか", "青": "あお", "黄": "き", "巻紙": "まきがみ",
+    "隣": "となり", "客": "きゃく", "柿": "かき", "食う": "くう",
+    "坊主": "ぼうず", "屏風": "びょうぶ", "上手": "じょうず", "絵": "え", "描いた": "かいた",
+    "庭": "にわ", "二羽": "にわ", "鶏": "にわとり", "魔術師": "まじゅつし", "手術中": "しゅじゅつちゅう",
+    "肩たたき機": "かたたたきき", "除雪車": "じょせつしゃ", "除雪": "じょせつ", "作業中": "さぎょうちゅう",
+    "新春": "しんしゅん", "爆発": "ばくはつ", "謎": "なぞ", "人": "じん", "配り": "くばり",
+    "分からない": "わからない", "貨客船": "かきゃくせん", "旅客": "りょかく", "老若男女": "ろうにゃくなんにょ",
+    "旅客機": "りょかくき", "美術室": "びじゅつしつ", "技術室": "ぎじゅつしつ", "手術室": "しゅじゅつしつ",
+    "蛙": "かえる", "高速増殖炉": "こうそくぞうしょくろ", "炙り": "あぶり", "竹藪": "たけやぶ",
+    "竹": "たけ", "立てかけた": "たてかけた", "骨粗鬆症": "こつそしょうしょう",
+    "訴訟": "そしょう", "勝訴": "しょうそ", "打者": "だしゃ", "走者": "そうしゃ", "勝者": "しょうしゃ", "走査": "そうさ"
+  };
+  for (const [k, v] of Object.entries(dict)) {
+    s = s.split(k).join(v);
+  }
+  return toHiragana(s);
+}
+
+function calcSimilarity(targetKana, heardRaw) {
+  const a = toHiragana(targetKana);
+  const b = normalizeJapanese(heardRaw);
+  if (!b) return 0;
+  if (a === b) return 100;
+
+  const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
     }
+  }
+  const maxLen = Math.max(a.length, b.length);
+  const dist = dp[a.length][b.length];
+  return Math.max(0, Math.round((1 - dist / maxLen) * 100));
+}
 
-    // --- 6. 画面遷移管理 ---
-    function showScreen(name) {
-      Object.values(screens).forEach(el => el.classList.add('hidden'));
-      screens[name].classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+// ズレた文字を赤字ハイライト表示するHTML生成
+function highlightDiff(targetRaw, targetKana, heardRaw) {
+  const normTarget = toHiragana(targetKana);
+  const normHeard = normalizeJapanese(heardRaw);
+
+  // 完全一致ならそのまま綺麗に表示
+  if (normTarget === normHeard) return escapeHtml(heardRaw);
+
+  let html = "";
+  for (let i = 0; i < heardRaw.length; i++) {
+    const ch = heardRaw[i];
+    const hCh = normalizeJapanese(ch);
+    if (hCh && !normTarget.includes(hCh)) {
+      html += `<span class="diff-miss">${escapeHtml(ch)}</span>`;
+    } else {
+      html += escapeHtml(ch);
     }
-
-    // --- 7. デイリーお題（日付シード）＆初期化 ---
-    function getDailyPrompt() {
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-      // 日付文字列から簡易ハッシュを生成
-      let hash = 0;
-      for (let i = 0; i < dateStr.length; i++) {
-        hash = (hash * 31 + dateStr.charCodeAt(i)) % 100000;
-      }
-      const index = hash % PROMPTS.length;
-      return PROMPTS[index];
-    }
-
-    function getRandomPrompt(excludeText = '') {
-      const candidates = PROMPTS.filter(p => p.text !== excludeText);
-      return candidates[Math.floor(Math.random() * candidates.length)];
-    }
-
-    // 初期表示時のブラウザ対応チェック
-    window.addEventListener('DOMContentLoaded', () => {
-      const now = new Date();
-      document.getElementById('daily-date-label').textContent =
-        `${now.getMonth() + 1}月${now.getDate()}日の共通お題でSNS勝負！`;
-
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        document.getElementById('browser-warning').classList.remove('hidden');
-        document.getElementById('chk-manual-mode').checked = true;
-        state.manualMode = true;
-      }
-    });
-
-    // --- 8. 音声認識＆録音セットアップ ---
-    async function initAudioAndSpeech() {
-      state.finalTranscript = '';
-      state.interimTranscript = '';
-      state.audioChunks = [];
-      state.audioBlob = null;
-      if (state.audioUrl) {
-        URL.revokeObjectURL(state.audioUrl);
-        state.audioUrl = null;
-      }
-
-      if (state.manualMode) return true;
-
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast('音声認識非対応のため手入力モードに切り替えます');
-        state.manualMode = true;
-        return true;
-      }
-
-      // マイク録音（MediaRecorder）の準備
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        state.mediaRecorder = new MediaRecorder(stream);
-        state.mediaRecorder.ondataavailable = (e) => {
-          if (e.data.size > 0) state.audioChunks.push(e.data);
-        };
-        state.mediaRecorder.onstop = () => {
-          state.audioBlob = new Blob(state.audioChunks, { type: state.mediaRecorder.mimeType || 'audio/webm' });
-          state.audioUrl = URL.createObjectURL(state.audioBlob);
-          // マイクストリームのトラックを停止（ブラウザの録音中アイコンを消す）
-          stream.getTracks().forEach(track => track.stop());
-        };
-      } catch (err) {
-        console.warn('マイク録音許可エラー:', err);
-        showToast('マイク許可が得られないため手入力モードにします');
-        state.manualMode = true;
-        return true;
-      }
-
-      // Web Speech API の準備
-      state.recognition = new SpeechRecognition();
-      state.recognition.lang = 'ja-JP';
-      state.recognition.interimResults = true;
-      state.recognition.continuous = true;
-
-      state.recognition.onresult = (event) => {
-        let interim = '';
-        let final = '';
-        for (let i = 0; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            final += transcript;
-          } else {
-            interim += transcript;
-          }
-        }
-        state.finalTranscript = final;
-        state.interimTranscript = interim;
-        const currentText = (final + interim).trim();
-        document.getElementById('interim-transcript').textContent =
-          currentText || '（声を出してください...）';
-      };
-
-      state.recognition.onerror = (event) => {
-        console.warn('SpeechRecognition error:', event.error);
-      };
-
-      return true;
-    }
-
-    // --- 9. ゲーム開始＆カウントダウン ---
-    async function startGame(mode, specificPrompt = null) {
-      state.currentMode = mode;
-      if (specificPrompt) {
-        state.currentPrompt = specificPrompt;
-      } else {
-        state.currentPrompt = mode === 'daily'
-          ? getDailyPrompt()
-          : getRandomPrompt(state.currentPrompt ? state.currentPrompt.text : '');
-      }
-
-      const ready = await initAudioAndSpeech();
-      if (!ready) return;
-
-      // UI初期化
-      document.getElementById('play-mode-badge').textContent =
-        mode === 'daily' ? '📅 今日の1題' : '🎲 ランダム出題';
-      document.getElementById('play-limit-text').textContent = state.currentPrompt.limit.toFixed(2);
-      document.getElementById('prompt-kana').textContent = state.currentPrompt.kana;
-      document.getElementById('prompt-text').textContent = state.currentPrompt.text;
-
-      document.getElementById('countdown-overlay').classList.remove('hidden');
-      document.getElementById('active-play-area').classList.add('hidden');
-      showScreen('play');
-
-      // 3・2・1 カウントダウン
-      let count = 3;
-      const countEl = document.getElementById('countdown-number');
-      countEl.textContent = count;
-      playBeep(520, 0.12);
-
-      const countTimer = setInterval(() => {
-        count--;
-        if (count > 0) {
-          countEl.textContent = count;
-          playBeep(520, 0.12);
-        } else {
-          clearInterval(countTimer);
-          playBeep(880, 0.25); // スタート音！
-          beginRecordingPhase();
-        }
-      }, 750);
-    }
-
-    // --- 10. プレイ本番フェーズ（タイマー＆音声認識スタート） ---
-    function beginRecordingPhase() {
-      document.getElementById('countdown-overlay').classList.add('hidden');
-      document.getElementById('active-play-area').classList.remove('hidden');
-
-      if (state.manualMode) {
-        document.getElementById('voice-live-box').classList.add('hidden');
-        document.getElementById('mic-indicator').classList.add('hidden');
-        document.getElementById('manual-input-box').classList.remove('hidden');
-        const inputField = document.getElementById('manual-input-field');
-        inputField.value = '';
-        inputField.focus();
-      } else {
-        document.getElementById('voice-live-box').classList.remove('hidden');
-        document.getElementById('mic-indicator').classList.remove('hidden');
-        document.getElementById('manual-input-box').classList.add('hidden');
-        document.getElementById('interim-transcript').textContent = '（声を出してください...）';
-
-        try {
-          if (state.mediaRecorder && state.mediaRecorder.state === 'inactive') {
-            state.mediaRecorder.start();
-          }
-          if (state.recognition) {
-            state.recognition.start();
-          }
-        } catch (e) {
-          console.warn('Start recording/recognition error:', e);
-        }
-      }
-
-      state.isPlaying = true;
-      state.startTime = performance.now();
-      const limitMs = state.currentPrompt.limit * 1000;
-
-      state.timerInterval = setInterval(() => {
-        const now = performance.now();
-        const elapsedMs = now - state.startTime;
-        const remainingRatio = Math.max(0, 1 - elapsedMs / limitMs);
-
-        document.getElementById('timer-display').innerHTML =
-          `${(elapsedMs / 1000).toFixed(2)}<span class="text-xs ml-0.5">秒</span>`;
-        document.getElementById('timer-bar').style.width = `${remainingRatio * 100}%`;
-
-        if (elapsedMs >= limitMs) {
-          finishGame(true);
-        }
-      }, 30);
-    }
-
-    // --- 11. プレイ終了処理 ---
-    function finishGame(isTimeout = false) {
-      if (!state.isPlaying) return;
-      state.isPlaying = false;
-      clearInterval(state.timerInterval);
-
-      const rawElapsed = (performance.now() - state.startTime) / 1000;
-      state.elapsedTime = Math.min(state.currentPrompt.limit, Math.max(0.25, rawElapsed));
-
-      playBeep(440, 0.15);
-
-      if (!state.manualMode) {
-        try {
-          if (state.recognition) state.recognition.stop();
-          if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
-            state.mediaRecorder.stop();
-          }
-        } catch (e) {
-          console.warn('Stop error:', e);
-        }
-      }
-
-      // 解析中ローディングを少し見せて期待感を高める（音声認識の最終確定待ちも兼ねる）
-      showScreen('analyzing');
-      const subtexts = [
-        '舌の回転数と噛み具合を計算しています...',
-        'AI審査員がニヤニヤしながら判定中...',
-        '声紋から滑舌年齢を割り出しています...'
-      ];
-      document.getElementById('analyzing-subtext').textContent =
-        subtexts[Math.floor(Math.random() * subtexts.length)];
-
-      setTimeout(() => {
-        let recognized = '';
-        if (state.manualMode) {
-          recognized = document.getElementById('manual-input-field').value.trim();
-        } else {
-          recognized = (state.finalTranscript + state.interimTranscript).trim();
-        }
-        evaluateAndShowResult(recognized, isTimeout);
-      }, 950);
-    }
-
-    // --- 12. 文字列正規化＆レーベンシュタイン距離（一致率計算） ---
-    function normalizeToHiragana(str) {
-      if (!str) return '';
-      // カタカナをひらがなに変換し、記号・空白を除去
-      return str
-        .replace(/[\u30a1-\u30f6]/g, m => String.fromCharCode(m.charCodeAt(0) - 0x60))
-        .replace(/[、。！？!?\s　・「」『』（）()]/g, '')
-        .toLowerCase();
-    }
-
-    function calcLevenshtein(a, b) {
-      const m = a.length;
-      const n = b.length;
-      if (m === 0) return n;
-      if (n === 0) return m;
-
-      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,      // 削除
-            dp[i][j - 1] + 1,      // 挿入
-            dp[i - 1][j - 1] + cost // 置換
-          );
-        }
-      }
-      return dp[m][n];
-    }
-
-    // 文字ごとの差分を赤字ハイライトHTML化
-    function buildDiffHighlightHTML(targetOrig, recognizedOrig, targetKana) {
-      if (!recognizedOrig) {
-        return '<span class="text-slate-400 italic">（無音：何も聞き取れませんでした）</span>';
-      }
-      const normRec = normalizeToHiragana(recognizedOrig);
-      // 簡易的に文字位置ベースでお題のひらがな/漢字と比較してズレを赤字表示
-      let html = '';
-      for (let i = 0; i < recognizedOrig.length; i++) {
-        const ch = recognizedOrig[i];
-        const normCh = normalizeToHiragana(ch);
-        const isMatch = normCh && (targetKana.includes(normCh) || targetOrig.includes(ch));
-        if (isMatch) {
-          html += `<span>${escapeHtml(ch)}</span>`;
-        } else {
-          html += `<span class="text-red-600 bg-red-100 px-0.5 rounded underline decoration-wavy">${escapeHtml(ch)}</span>`;
-        }
-      }
-      return html;
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    // --- 13. 大喜利＆ふざけ検知＆総合スコアリングエンジン ---
-    function evaluateAndShowResult(recognizedRaw, isTimeout) {
-      const prompt = state.currentPrompt;
-      const targetKana = normalizeToHiragana(prompt.kana);
-      const recKana = normalizeToHiragana(recognizedRaw);
-
-      // 一致率の計算（漢字表記とひらがな表記の両方で比較し高い方を採用）
-      const targetOrigNorm = normalizeToHiragana(prompt.text);
-      const distKana = calcLevenshtein(targetKana, recKana);
-      const distOrig = calcLevenshtein(targetOrigNorm, recKana);
-      const bestDist = Math.min(distKana, distOrig);
-      const baseLen = Math.max(targetKana.length, recKana.length, 1);
-
-      let accuracy = recognizedRaw.length === 0
-        ? 0
-        : Math.max(0, Math.round((1 - bestDist / baseLen) * 1000) / 10);
-      if (recKana === targetKana || recKana === targetOrigNorm) accuracy = 100.0;
-
-      // スピード計算
-      const charCount = Math.max(recKana.length, 1);
-      const charsPerSec = recognizedRaw.length === 0
-        ? 0
-        : Math.round((charCount / state.elapsedTime) * 10) / 10;
-
-      // --- NGワード＆イースターエッグ（ふざけ検知） ---
-      const hasAsterisk = recognizedRaw.includes('*');
-      const hitNgWord = CUSTOM_NG_WORDS.some(w => recognizedRaw.includes(w));
-      const isCensored = hasAsterisk || hitNgWord;
-
-      const isSilent = recognizedRaw.length === 0;
-      const isScream = /^[あいうえおわーっ！!]+$/.test(recKana) && recKana.length >= 3;
-      const isFoodOrLife = /(ラーメン|カレー|寿司|腹減|お腹|眠い|ねむい|うんち|トイレ|帰りたい|無理|むり|ごめん|あきらめ)/.test(recognizedRaw);
-      const isTotalNonsense = !isSilent && accuracy <= 15;
-
-      // スコア計算（一致率ベース ＋ スピードボーナス）
-      let score = 0;
-      if (!isSilent && !isCensored) {
-        const accScore = (accuracy / 100) * 750;
-        const speedRatio = Math.max(0, (prompt.limit - state.elapsedTime) / prompt.limit);
-        const speedBonus = accuracy >= 60 ? speedRatio * 250 : speedRatio * 50;
-        score = Math.min(1000, Math.round(accScore + speedBonus));
-      }
-
-      // ランク・称号・大喜利コメントの決定
-      let rank = 'B';
-      let title = '';
-      let specialBannerText = '';
-      let age = '';
-      let tongue = '';
-      let reason = '';
-      let job = '';
-      let comment = '';
-
-      if (isCensored) {
-        // 【コンプライアンス違反モード】
-        score = 0;
-        rank = 'BAN';
-        title = 'コンプライアンス違反（ピー音対象）';
-        specialBannerText = '🚨 自主規制発動！不適切なワードが検知されました';
-        age = '測定不能（倫理観 3歳）';
-        tongue = '放送禁止用語を紡ぎ出す危険な舌です。';
-        reason = '日頃のストレスがマイクに向かって爆発しました。';
-        job = '深夜ラジオの炎上パーソナリティ';
-        comment = 'SNSに公開する前に一度深呼吸しましょう。画面の黒塗りはタップで解除できますが自己責任で！';
-      } else if (isSilent) {
-        // 【放送事故（無言）モード】
-        score = 0;
-        rank = '無';
-        title = '放送事故（テレパシー送信中）';
-        specialBannerText = '📡 音声が1ミリも届きませんでした！';
-        age = '測定不能（透明人間）';
-        tongue = '完全に省エネモードで一切動いていません。';
-        reason = 'マイクの許可忘れ、または心の中で唱えて満足しました。';
-        job = '図書館の司書・忍者';
-        comment = '声を出してください！！AIの耳を澄ませても換気扇の音しか聞こえませんでした。';
-      } else if (isScream) {
-        // 【断末魔モード】
-        score = 12;
-        rank = '絶叫';
-        title = '断崖絶壁からの断末魔';
-        specialBannerText = '😱 お題を放棄して絶叫しましたね？';
-        age = '推定 0歳（産声）';
-        tongue = '言語機能を放棄して野性に還っています。';
-        reason = 'お題の文字を見た瞬間、脳が処理を諦めて叫びました。';
-        job = 'お化け屋敷の脅かし役';
-        comment = '早口言葉の会場です！ジェットコースターに乗ってるわけじゃありません！';
-      } else if (isFoodOrLife && accuracy <= 25) {
-        // 【ただの独り言モード】
-        score = 33;
-        rank = '自由';
-        title = 'Siriと間違えてる人';
-        specialBannerText = '🍜 お題と関係ない生活感がダダ漏れです！';
-        age = '推定 42歳（お疲れ気味）';
-        tongue = '欲求に正直すぎる素直な舌です。';
-        reason = 'お題よりも目の前の欲望が勝ってしまいました。';
-        job = 'グルメレポーター・自由人';
-        comment = 'ここは早口言葉ゲームです。AIに雑談を振らないでください！';
-      } else if (isTotalNonsense) {
-        // 【滑舌の無駄遣い（別単語を流暢に喋った）モード】
-        score = 50;
-        rank = '謎';
-        title = '滑舌の無駄遣い';
-        specialBannerText = '🛸 お題と1ミリも合っていません！';
-        age = '測定不能（地球外生命体）';
-        tongue = '発音自体はクリアなのに、脳からの指令がバグっています。';
-        reason = '別次元のラジオ放送を誤って受信して口に出しました。';
-        job = '異世界転生した翻訳家';
-        comment = 'お題を読む気ありました！？発音は綺麗なのに言ってる内容がデタラメすぎます！';
-      } else if (accuracy >= 95 && score >= 880) {
-        // 【神ランク】
-        rank = 'SSS';
-        title = '人間国宝級の神滑舌';
-        age = '推定 22歳（全盛期）';
-        tongue = 'F1マシンのエンジン並みに滑らかで精密な動きです。';
-        reason = '前世が局アナだった記憶が完全に蘇りました。';
-        job = '報道ステーションのメインキャスター';
-        comment = '完璧すぎてAIが嫉妬しています。今すぐSNSで全人類に自慢すべきレベル！';
-      } else if (accuracy >= 80) {
-        // 【優秀ランク】
-        rank = 'S';
-        title = 'プロアナウンサー一歩手前';
-        age = '推定 26歳（絶好調）';
-        tongue = '油をさしたてのベアリングのように軽快です。';
-        reason = '日頃の早口トレーニング（または独り言）の成果が出ました。';
-        job = '通販番組のハイテンション司会者';
-        comment = 'かなり言えてます！あと0.3秒縮めれば伝説の領域に突入できますよ！';
-      } else if (accuracy >= 55) {
-        // 【惜しい・噛み噛みランク】
-        rank = 'B';
-        title = '舌が2回転半ひねり';
-        age = '推定 64歳（ややお疲れ）';
-        tongue = '後半で舌が前歯に引っかかり軽い捻挫を起こしています。';
-        reason = '気合いが空回りして口と脳の同期がズレました。';
-        job = '呪文を噛んで爆発させる魔法使い';
-        comment = '惜しい！途中までは完璧だったのに、最後の最後で舌がもつれましたね？';
-      } else {
-        // 【大惨事ランク】
-        rank = 'D';
-        title = 'AIを困惑させた宇宙語';
-        age = '推定 89歳（入れ歯がズレた）';
-        tongue = '口の中で舌が迷子になり、救助隊が出動しています。';
-        reason = '昼飯のパンのパサつき、または昨晩の夜更かしが原因です。';
-        job = 'RPGの何を言ってるか分からない村人A';
-        comment = '後半完全に諦めましたね？自分の声を再生して現実を受け止めてください！';
-      }
-
-      const kcal = (0.02 + state.elapsedTime * 0.015).toFixed(3);
-      const umaiboRatio = Math.round(40 / parseFloat(kcal));
-      const calorieText = `${kcal} kcal (うまい棒 1/${umaiboRatio}本分)`;
-
-      // リザルトデータを保存（シェア用）
-      state.lastResultData = {
-        promptText: prompt.text,
-        recognizedRaw: recognizedRaw || '（無音）',
-        isCensored,
-        accuracy,
-        elapsedTime: state.elapsedTime.toFixed(2),
-        limit: prompt.limit.toFixed(2),
-        score,
-        rank,
-        title,
-        age,
-        reason,
-        comment
-      };
-
-      // --- UIへの反映 ---
-      const bannerEl = document.getElementById('special-banner');
-      if (specialBannerText) {
-        bannerEl.textContent = specialBannerText;
-        bannerEl.classList.remove('hidden');
-      } else {
-        bannerEl.classList.add('hidden');
-      }
-
-      document.getElementById('res-score').textContent = score;
-      document.getElementById('res-rank').textContent = rank;
-      document.getElementById('res-title').textContent = title;
-      document.getElementById('res-prompt-display').textContent = prompt.text;
-
-      const accPill = document.getElementById('res-accuracy-pill');
-      accPill.textContent = `一致率 ${accuracy}%`;
-      accPill.className = accuracy >= 80
-        ? 'bg-emerald-100 text-emerald-800 text-xs font-black px-2 py-0.5 rounded-md border border-emerald-400'
-        : 'bg-rose-100 text-rose-800 text-xs font-black px-2 py-0.5 rounded-md border border-rose-400';
-
-      const recDisplayEl = document.getElementById('res-recognized-display');
-      if (isCensored) {
-        recDisplayEl.innerHTML = `<span class="censored-bar" onclick="this.classList.toggle('revealed')">${escapeHtml(recognizedRaw)}</span>`;
-      } else {
-        recDisplayEl.innerHTML = buildDiffHighlightHTML(prompt.text, recognizedRaw, targetKana);
-      }
-
-      document.getElementById('res-time').textContent = state.elapsedTime.toFixed(2);
-      document.getElementById('res-limit').textContent = prompt.limit.toFixed(2);
-      document.getElementById('res-speed').textContent = charsPerSec.toFixed(1);
-
-      // 録音音声再生ボタンの有効化チェック
-      const hasAudio = Boolean(state.audioUrl);
-      document.getElementById('audio-status-label').textContent = hasAudio
-        ? '録音完了！タップで再生'
-        : '※手入力モードのため録音なし';
-      ['btn-play-normal', 'btn-play-slow', 'btn-play-helium'].forEach(id => {
-        document.getElementById(id).disabled = !hasAudio;
-      });
-
-      // 大喜利レポート反映
-      document.getElementById('funny-age').textContent = age;
-      document.getElementById('funny-tongue').textContent = tongue;
-      document.getElementById('funny-reason').textContent = reason;
-      document.getElementById('funny-job').textContent = job;
-      document.getElementById('funny-calorie').textContent = calorieText;
-      document.getElementById('funny-comment').textContent = comment;
-
-      showScreen('result');
-      playFanfare(accuracy >= 70 && !isCensored);
-    }
-
-    // --- 14. 自分の声の再生＆ボイスチェンジャー機能 ---
-    function playRecordedVoice(rate = 1.0, preservePitch = true) {
-      if (!state.audioUrl) {
-        showToast('録音データがありません');
-        return;
-      }
-      if (state.activeAudioElement) {
-        state.activeAudioElement.pause();
-        state.activeAudioElement.currentTime = 0;
-      }
-      const audio = new Audio(state.audioUrl);
-      audio.playbackRate = rate;
-      // preservesPitch を false にすると速度変更に伴って声の高さ（ピッチ）も変わりヘリウム/低音風になる
-      if ('preservesPitch' in audio) {
-        audio.preservesPitch = preservePitch;
-      } else if ('webkitPreservesPitch' in audio) {
-        audio.webkitPreservesPitch = preservePitch;
-      }
-      state.activeAudioElement = audio;
-      audio.play().catch(e => showToast('音声の再生に失敗しました'));
-    }
-
-    function playModelVoice() {
-      if (!('speechSynthesis' in window)) {
-        showToast('お使いのブラウザは読み上げ機能に非対応です');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(state.currentPrompt.kana);
-      utter.lang = 'ja-JP';
-      utter.rate = 1.15;
-      window.speechSynthesis.speak(utter);
-    }
-
-    // --- 15. SNSシェアテキスト生成 ---
-    function buildShareText() {
-      const r = state.lastResultData;
-      const safeRec = r.isCensored ? '【自主規制（ピー音）】' : r.recognizedRaw;
-      const header = r.isCensored || r.score <= 50
-        ? `🚨【放送事故】3秒滑舌チャレンジ『それ、言えてる？』`
-        : `🎙️3秒滑舌チャレンジ『それ、言えてる？』`;
-
-      return [
-        header,
-        `お題：「${r.promptText}」`,
-        `AI認識：「${safeRec}」`,
-        ``,
-        `📊一致率：${r.accuracy}% / ⏱️${r.elapsedTime}秒`,
-        `🏆スコア：${r.score}点（ランク：${r.rank}）`,
-        `🏷️称号：【${r.title}】`,
-        `#それ言えてる #滑舌チャレンジ`
-      ].join('\n');
-    }
-
-    // --- 16. イベントリスナー登録 ---
-    document.getElementById('btn-sound-toggle').addEventListener('click', (e) => {
-      state.soundEnabled = !state.soundEnabled;
-      e.currentTarget.innerHTML = state.soundEnabled
-        ? '<i class="fa-solid fa-volume-high text-amber-500 mr-1"></i>効果音ON'
-        : '<i class="fa-solid fa-volume-xmark text-slate-400 mr-1"></i>効果音OFF';
-    });
-
-    document.getElementById('chk-manual-mode').addEventListener('change', (e) => {
-      state.manualMode = e.target.checked;
-    });
-
-    document.getElementById('btn-start-daily').addEventListener('click', () => startGame('daily'));
-    document.getElementById('btn-start-random').addEventListener('click', () => startGame('random'));
-    document.getElementById('btn-finish-say').addEventListener('click', () => finishGame(false));
-
-    // 手入力モードでEnterキー押下時も即判定
-    document.getElementById('manual-input-field').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') finishGame(false);
-    });
-
-    // ボイス再生ボタン群
-    document.getElementById('btn-play-normal').addEventListener('click', () => playRecordedVoice(1.0, true));
-    document.getElementById('btn-play-slow').addEventListener('click', () => playRecordedVoice(0.65, false));
-    document.getElementById('btn-play-helium').addEventListener('click', () => playRecordedVoice(1.38, false));
-    document.getElementById('btn-play-model').addEventListener('click', playModelVoice);
-
-    // SNSシェアボタン
-    document.getElementById('btn-share-x').addEventListener('click', () => {
-      const text = encodeURIComponent(buildShareText());
-      const url = `https://twitter.com/intent/tweet?text=${text}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-
-    document.getElementById('btn-copy-result').addEventListener('click', () => {
-      const text = buildShareText();
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('結果をクリップボードにコピーしました！');
-      } catch (err) {
-        showToast('コピーに失敗しました');
-      }
-      document.body.removeChild(textarea);
-    });
-
-    // リトライ＆画面遷移ボタン
-    document.getElementById('btn-retry-same').addEventListener('click', () => {
-      startGame(state.currentMode, state.currentPrompt);
-    });
-    document.getElementById('btn-next-random').addEventListener('click', () => {
-      startGame('random');
-    });
-    document.getElementById('btn-back-title').addEventListener('click', () => {
-      showScreen('title');
-    });
-  </script>
+  }
+  return html;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+// ==========================================
+// 7. ふざけ検知・NGワード対策＆大喜利評価ロジック
+// ==========================================
+const NG_WORDS = ["死ね", "殺す", "バカ", "アホ", "うんこ", "ちんこ", "まんこ", "セックス", "キチガイ"];
+
+function detectSpecialCase(heardRaw, accuracy) {
+  if (!heardRaw) {
+    return { type: "silent", label: "🔇 音声が1ミリも届きませんでした！", bannerClass: "banner-troll" };
+  }
+  // ブラウザ標準の伏せ字（*）または自前NGワード検知
+  const hasAsterisk = heardRaw.includes("*");
+  const hasNg = NG_WORDS.some(w => heardRaw.includes(w));
+  if (hasAsterisk || hasNg) {
+    return { type: "ng", label: "🚨 コンプライアンス違反（自主規制発動）", bannerClass: "banner-ng" };
+  }
+  // 同じ文字の連続（絶叫）
+  if (/^(.)\1{3,}$/.test(toHiragana(heardRaw))) {
+    return { type: "scream", label: "😱 断末魔・絶叫を検知しました", bannerClass: "banner-troll" };
+  }
+  // 食べ物・日常ワード
+  if (/(ラーメン|カレー|お腹すいた|眠い|疲れた|無理|ごめん|言えない|テスト)/.test(heardRaw) && accuracy < 25) {
+    return { type: "troll", label: "🍜 お題を無視した自由人を検知！", bannerClass: "banner-troll" };
+  }
+  // 一致率が極端に低い
+  if (accuracy <= 12) {
+    return { type: "alien", label: "👽 異星人との交信を検知しました", bannerClass: "banner-troll" };
+  }
+  if (accuracy === 100) {
+    return { type: "perfect", label: "👑 神業！100%完全制覇！！", bannerClass: "banner-perfect" };
+  }
+  return { type: "normal", label: "🎙️ 滑舌解析が完了しました！", bannerClass: "banner-normal" };
+}
+
+function evaluateResult(heardRaw, elapsedSec) {
+  const accuracy = calcSimilarity(currentOdai.kana, heardRaw);
+  const special = detectSpecialCase(heardRaw, accuracy);
+
+  // スコア計算（一致率最大700点 + スピードボーナス最大300点）
+  let speedBonus = 0;
+  if (accuracy >= 50) {
+    const ratio = Math.max(0, (currentOdai.limit - elapsedSec) / currentOdai.limit);
+    speedBonus = Math.round(ratio * 300 * (accuracy / 100));
+  }
+  let score = special.type === "ng" || special.type === "silent" ? 0 : Math.min(1000, accuracy * 7 + speedBonus);
+
+  // ランク＆称号
+  let rank = "C";
+  let shogo = "【舌がもつれがちな一般人】";
+  if (special.type === "ng") {
+    rank = "NG";
+    shogo = "【ピー音対象者（放送禁止）】";
+  } else if (special.type === "silent") {
+    rank = "無";
+    shogo = "【放送事故（テレパシー送信中）】";
+  } else if (special.type === "troll" || special.type === "alien") {
+    rank = "謎";
+    shogo = "【滑舌の無駄遣い・自由人】";
+  } else if (score >= 920) {
+    rank = "SS";
+    shogo = "【人間国宝級アナウンサー】";
+  } else if (score >= 800) {
+    rank = "S";
+    shogo = "【音速の早口マスター】";
+  } else if (score >= 650) {
+    rank = "A";
+    shogo = "【あと一歩！惜しい滑舌】";
+  } else if (score >= 450) {
+    rank = "B";
+    shogo = "【ちょっと噛み噛みチャレンジャー】";
+  } else {
+    rank = "D";
+    shogo = "【AIを困惑させた罪】";
+  }
+
+  // 発声スピード（文字/秒）
+  const charCount = toHiragana(heardRaw).length;
+  const speedCps = elapsedSec > 0 ? (charCount / elapsedSec).toFixed(1) : "0.0";
+
+  // 画面反映
+  $("resBanner").className = "result-banner " + special.bannerClass;
+  $("resBanner").textContent = special.label;
+  $("resScore").innerHTML = `${score}<span> / 1000点</span>`;
+  $("resRank").textContent = rank;
+  $("resShogo").textContent = "称号：" + shogo;
+  $("resOdai").textContent = currentOdai.text;
+  $("resAccuracyBadge").textContent = `一致率 ${accuracy}%`;
+
+  if (special.type === "silent") {
+    $("resHeard").innerHTML = `<span style="color:var(--muted);">（無音：何も聞き取れませんでした）</span>`;
+  } else if (special.type === "ng") {
+    $("resHeard").innerHTML = `<span class="censored-bar">⬛⬛⬛【自主規制】⬛⬛⬛</span>`;
+  } else {
+    $("resHeard").innerHTML = highlightDiff(currentOdai.text, currentOdai.kana, heardRaw);
+  }
+
+  $("resTime").textContent = `${elapsedSec.toFixed(2)}秒 / ${currentOdai.limit.toFixed(2)}秒`;
+  $("resSpeed").textContent = `${speedCps} 文字/秒`;
+
+  // くだらない大喜利評価レポート生成
+  const reports = buildFunnyReports(special.type, accuracy, elapsedSec, speedCps, heardRaw);
+  $("analysisList").innerHTML = reports.map(r => `
+    <div class="analysis-row">
+      <div class="analysis-key">${r.key}</div>
+      <div class="analysis-val">${r.val}</div>
+    </div>
+  `).join("");
+
+  // シェア＆読み上げ用データ保持
+  lastResultData = {
+    odai: currentOdai.text,
+    heard: special.type === "ng" ? "【自主規制】" : (heardRaw || "（無音）"),
+    accuracy,
+    score,
+    rank,
+    shogo,
+    time: elapsedSec.toFixed(2),
+    age: reports[0].val
+  };
+
+  showScreen("screenResult");
+}
+
+function buildFunnyReports(type, accuracy, time, speedCps, heardRaw) {
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  if (type === "silent") {
+    return [
+      { key: "🎂 推定・滑舌年齢", val: "測定不能（透明人間）" },
+      { key: "👅 舌のコンディション", val: "口の中で完全に冬眠しています。" },
+      { key: "🔍 無音だった原因の推測", val: "スマホのマイク穴を指で塞いでいるか、テレパシーで伝えようとしました。" },
+      { key: "💼 向いている職業", val: "図書館の司書 / 忍者" }
+    ];
+  }
+
+  if (type === "ng") {
+    return [
+      { key: "🎂 推定・滑舌年齢", val: "反抗期（14歳）" },
+      { key: "👅 舌のコンディション", val: "口が悪すぎてAIが耳を塞ぎました。" },
+      { key: "🔍 原因の勝手な推測", val: "噛んだ勢いで心の闇が漏れ出しました。深呼吸しましょう。" },
+      { key: "💼 向いている職業", val: "深夜ラジオの放送作家" }
+    ];
+  }
+
+  if (type === "troll" || type === "alien") {
+    return [
+      { key: "🎂 推定・滑舌年齢", val: "宇宙年齢 480歳" },
+      { key: "👅 舌のコンディション", val: "お題を無視して自由に羽ばたいています。" },
+      { key: "🔍 原因の勝手な推測", val: "早口言葉よりも今すぐ食べたいもの・言いたいことが優先されました。" },
+      { key: "💼 向いている職業", val: "自由奔放なYouTuber / 吟遊詩人" }
+    ];
+  }
+
+  // 通常・高得点・噛み噛みパターン
+  const age = accuracy === 100
+    ? `${Math.max(18, 28 - Math.round(speedCps))}歳（全盛期のアナウンサー並み）`
+    : `${Math.min(99, Math.round(100 - accuracy * 0.75))}歳（少し舌が老化気味）`;
+
+  const condition = accuracy >= 90
+    ? pick(["高級オリーブオイルを塗ったかのように滑らかです。", "舌の筋肉がバキバキに仕上がっています。"])
+    : accuracy >= 60
+      ? pick(["後半で舌が2回転して軽く捻挫しています。", "序盤の勢いに舌のブレーキが追いつきませんでした。"])
+      : pick(["舌が知恵の輪状態になって絡まっています。", "口の中で大渋滞が発生しています。"]);
+
+  const reason = accuracy >= 90
+    ? pick(["日頃の滑舌トレーニングの賜物です。", "気合いと集中力が完璧に噛み合いました。"])
+    : pick([
+        "昨日の夜更かしによる集中力低下が響いています。",
+        "直前に食べたパンのパサつきが舌の動きを奪いました。",
+        "「速く言わなきゃ」という焦りで脳と舌のWi-Fiが切断されました。",
+        "画面を見すぎて瞬きを忘れたせいです。"
+      ]);
+
+  const job = accuracy >= 90
+    ? pick(["報道ステーションのメインキャスター", "新幹線のアナウンス担当", "呪文詠唱の達人"])
+    : accuracy >= 60
+      ? pick(["町の商店街の呼び込み担当", "噛んでも愛されるバラエティタレント"])
+      : pick(["何を言っているか分からないRPGの村人A", "深海魚の通訳"]);
+
+  const cal = (Math.max(0.01, time * 0.03)).toFixed(2);
+
+  return [
+    { key: "🎂 推定・滑舌年齢", val: age },
+    { key: "👅 舌のコンディション", val: condition },
+    { key: "🔍 噛んだ原因の勝手な推測", val: reason },
+    { key: "💼 向いている職業", val: job },
+    { key: "🔥 今回の消費カロリー", val: `${cal} kcal（うまい棒 約1/${Math.round(40 / cal)}本分）` }
+  ];
+}
+
+// ==========================================
+// 8. AI音声読み上げ（誤変換の再現＆お手本）
+// ==========================================
+function speakText(text, rate = 1.0, pitch = 1.0) {
+  if (!("speechSynthesis" in window)) {
+    alert("お使いのブラウザは音声読み上げに対応していません。");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const uttr = new SpeechSynthesisUtterance(text);
+  uttr.lang = "ja-JP";
+  uttr.rate = rate;
+  uttr.pitch = pitch;
+  window.speechSynthesis.speak(uttr);
+}
+
+$("btnSpeakHeardNormal").addEventListener("click", () => {
+  if (!lastResultData) return;
+  speakText(lastResultData.heard, 1.0, 1.0);
+});
+
+$("btnSpeakHeardSlow").addEventListener("click", () => {
+  if (!lastResultData) return;
+  speakText(lastResultData.heard, 0.55, 0.85);
+});
+
+$("btnSpeakHeardHigh").addEventListener("click", () => {
+  if (!lastResultData) return;
+  speakText(lastResultData.heard, 1.15, 1.8);
+});
+
+$("btnSpeakModel").addEventListener("click", () => {
+  if (!currentOdai) return;
+  speakText(currentOdai.kana, 1.35, 1.0);
+});
+
+// ==========================================
+// 9. X（Twitter）シェア＆リトライ
+// ==========================================
+$("btnShareX").addEventListener("click", () => {
+  if (!lastResultData) return;
+  const d = lastResultData;
+  const shareText =
+`🎙️3秒滑舌チャレンジ『それ、言えてる？』
+お題：「${d.odai}」
+🗣️AIの認識：「${d.heard}」
+
+📊一致率：${d.accuracy}% / ⏱️${d.time}秒
+🏆スコア：${d.score}点（${d.rank}）
+${d.shogo}
+#それ言えてる #滑舌チャレンジ
+${location.href}`;
+
+  const url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText);
+  window.open(url, "_blank");
+});
+
+$("btnRetry").addEventListener("click", () => {
+  window.speechSynthesis.cancel();
+  showScreen("screenTitle");
+});
+</script>
 </body>
 </html>
